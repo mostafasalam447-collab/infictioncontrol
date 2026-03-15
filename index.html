@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infection Control – Waste Management & Respiratory Hygiene | MCQ Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cairo:wght@400;600;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #141720;
+    --card: #1a1e2a;
+    --border: #252a3a;
+    --accent: #e63946;
+    --accent2: #2ec4b6;
+    --gold: #f4a261;
+    --text: #e8eaf0;
+    --muted: #7a8099;
+    --correct: #2ec4b6;
+    --wrong: #e63946;
+    --option-hover: #20263a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    direction: rtl;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0;
+  }
+
+  header {
+    position: relative;
+    padding: 50px 40px 36px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #0d0f14 0%, #141720 100%);
+    overflow: hidden;
+  }
+  header::after {
+    content: 'EXAM';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 220px;
+    color: rgba(230,57,70,0.04);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    direction: ltr;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    direction: ltr;
+  }
+  header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(26px, 5vw, 50px);
+    letter-spacing: 2px;
+    color: #fff;
+    line-height: 1.1;
+    direction: ltr;
+  }
+  header h1 span { color: var(--accent); }
+  .subtitle { margin-top: 8px; color: var(--muted); font-size: 13px; }
+
+  /* FLOATING SCOREBOARD */
+  .scoreboard {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    background: rgba(20, 23, 32, 0.97);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px);
+    padding: 0 0 3px;
+    display: flex;
+    align-items: stretch;
+    flex-direction: row-reverse;
+    overflow: hidden;
+  }
+  .sb-item {
+    flex: 1;
+    text-align: center;
+    padding: 10px 6px 8px;
+    border-left: 1px solid var(--border);
+  }
+  .sb-item:last-child { border-left: none; }
+  .sb-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    display: block;
+    line-height: 1;
+  }
+  .sb-lbl { font-size: 10px; color: var(--muted); letter-spacing: 0.5px; }
+  .sb-item.correct-sb .sb-val { color: var(--correct); }
+  .sb-item.wrong-sb   .sb-val { color: var(--wrong); }
+  .sb-item.pct-sb     .sb-val { color: var(--gold); }
+  .sb-item.total-sb   .sb-val { color: var(--text); }
+  .sb-item.ans-sb     .sb-val { color: var(--accent2); }
+  .sb-progress {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--border);
+  }
+  .sb-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    width: 0%;
+    transition: width 0.4s ease;
+    direction: ltr;
+  }
+
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 36px 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 19px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin: 44px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    direction: ltr;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+  .section-ar {
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0;
+    direction: rtl;
+  }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+    animation: fadeUp 0.4s ease both;
+  }
+  .q-card:hover { border-color: #353a52; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .q-header {
+    padding: 16px 18px 13px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+    direction: rtl;
+  }
+  .q-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--accent);
+    line-height: 1;
+    min-width: 32px;
+    text-align: center;
+    direction: ltr;
+  }
+  .q-text-wrap { flex: 1; }
+  .q-text-en { font-size: 15px; color: var(--text); line-height: 1.65; font-weight: 700; direction: ltr; text-align: left; }
+  .q-text-ar { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.5; font-style: italic; }
+
+  .options { padding: 12px 14px 14px; display: grid; gap: 7px; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 13px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--surface);
+    user-select: none;
+    direction: rtl;
+  }
+  .opt:hover:not(.locked) { background: var(--option-hover); border-color: #353a52; }
+  .opt-letter {
+    font-family: 'Fira Code', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    min-width: 20px;
+    margin-top: 3px;
+    transition: color 0.2s;
+    direction: ltr;
+    text-align: center;
+  }
+  .opt-content { flex: 1; }
+  .opt-en { font-size: 14px; color: var(--text); line-height: 1.5; font-weight: 600; direction: ltr; text-align: left; }
+  .opt-ar { font-size: 11px; color: var(--muted); margin-top: 2px; font-style: italic; }
+  .opt-icon { font-size: 13px; min-width: 16px; text-align: center; margin-top: 3px; opacity: 0; transition: opacity 0.2s; }
+
+  .opt.correct { background: rgba(46,196,182,0.1) !important; border-color: var(--correct) !important; }
+  .opt.correct .opt-letter { color: var(--correct); }
+  .opt.correct .opt-icon   { opacity: 1; }
+  .opt.wrong   { background: rgba(230,57,70,0.1) !important; border-color: var(--wrong) !important; }
+  .opt.wrong   .opt-letter { color: var(--wrong); }
+  .opt.wrong   .opt-icon   { opacity: 1; }
+  .opt.locked  { cursor: default; }
+
+  .feedback {
+    display: none;
+    margin: 0 14px 13px;
+    padding: 12px 15px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 13.5px;
+    line-height: 1.75;
+    direction: rtl;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct-fb { background: rgba(46,196,182,0.07); border-color: rgba(46,196,182,0.35); color: #7ee8df; }
+  .feedback.wrong-fb   { background: rgba(230,57,70,0.07);  border-color: rgba(230,57,70,0.35);  color: #ff8c93; }
+  .fb-title { font-weight: 900; font-size: 14px; margin-bottom: 5px; }
+  .fb-from  { font-size: 11px; color: var(--muted); margin-top: 7px; direction: ltr; text-align: left; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 6px; }
+
+  #results {
+    display: none;
+    margin-top: 48px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .results-header {
+    background: linear-gradient(135deg, var(--accent) 0%, #c1121f 100%);
+    padding: 36px;
+    text-align: center;
+  }
+  .results-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: #fff;
+    letter-spacing: 2px;
+    direction: ltr;
+  }
+  .final-score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 90px;
+    color: #fff;
+    line-height: 1;
+    display: block;
+    direction: ltr;
+  }
+  .final-label { color: rgba(255,255,255,0.7); font-size: 13px; letter-spacing: 1px; }
+  .results-body { padding: 28px 32px; text-align: center; }
+  .grade-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 34px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    direction: ltr;
+  }
+  .grade-sub { color: var(--muted); font-size: 14px; }
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .res-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 8px;
+  }
+  .res-stat-num   { font-family: 'Bebas Neue', sans-serif; font-size: 40px; display: block; direction: ltr; }
+  .res-stat-label { font-size: 11px; color: var(--muted); }
+  .res-stat.c .res-stat-num { color: var(--correct); }
+  .res-stat.w .res-stat-num { color: var(--wrong); }
+  .res-stat.p .res-stat-num { color: var(--gold); }
+  .res-stat.t .res-stat-num { color: var(--text); }
+
+  .btn-retry {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 13px 40px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    direction: ltr;
+  }
+  .btn-retry:hover { background: #c1121f; transform: translateY(-1px); }
+
+  @media (max-width: 600px) {
+    header { padding: 36px 16px 28px; }
+    .results-grid { grid-template-columns: repeat(2,1fr); }
+    .sb-val { font-size: 22px; }
+    .sb-lbl { font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Infection Control — Unit 5</div>
+  <h1>Waste Management &<br><span>Respiratory Hygiene</span></h1>
+  <p class="subtitle">أسئلة MCQ بالعربي والإنجليزي — بيتصحح فوراً مع التفسير الكامل</p>
+</header>
+
+<div class="scoreboard">
+  <div class="sb-item ans-sb">
+    <span class="sb-val" id="sb-ans">0</span>
+    <span class="sb-lbl">تمت الإجابة</span>
+  </div>
+  <div class="sb-item correct-sb">
+    <span class="sb-val" id="sb-cor">0</span>
+    <span class="sb-lbl">✓ صح</span>
+  </div>
+  <div class="sb-item wrong-sb">
+    <span class="sb-val" id="sb-wrg">0</span>
+    <span class="sb-lbl">✗ غلط</span>
+  </div>
+  <div class="sb-item pct-sb">
+    <span class="sb-val" id="sb-pct">—</span>
+    <span class="sb-lbl">في المية</span>
+  </div>
+  <div class="sb-item total-sb">
+    <span class="sb-val" id="sb-tot">30</span>
+    <span class="sb-lbl">إجمالي</span>
+  </div>
+  <div class="sb-progress"><div class="sb-progress-fill" id="prog-fill"></div></div>
+</div>
+
+<main id="exam-main"></main>
+
+<script>
+const questions = [
+  {
+    section:"Section 1: Waste Management", sectionAr:"القسم الأول: إدارة النفايات",
+    q:"Effective waste management is a critical component of:",
+    qAr:"إدارة النفايات الفعّالة هي عنصر أساسي في:",
+    opts:["Patient admission","Infection control","Hospital billing","Staff scheduling"],
+    optsAr:["قبول المرضى","مكافحة العدوى","فواتير المستشفى","جدولة الموظفين"],
+    ans:1,
+    expAr:"إدارة النفايات الفعّالة عنصر أساسي في مكافحة العدوى للتأكد من التعامل الآمن مع المواد المعدية وفصلها والتخلص منها لمنع انتقال الأمراض.",
+    expSrc:"'Effective waste management is a critical component of infection control'"
+  },
+  {
+    q:"Waste management ensures that infectious materials are safely:",
+    qAr:"تضمن إدارة النفايات التعامل مع المواد المعدية بطريقة:",
+    opts:["Recycled and reused","Handled, segregated, and disposed of","Stored indefinitely","Transferred between departments"],
+    optsAr:["إعادة تدويرها واستخدامها","التعامل معها وفصلها والتخلص منها","تخزينها إلى أجل غير مسمى","نقلها بين الأقسام"],
+    ans:1,
+    expAr:"الهدف من إدارة النفايات هو ضمان التعامل الآمن معها وفصلها والتخلص منها — الثلاثة مع بعض — لمنع انتقال الأمراض.",
+    expSrc:"'ensuring that infectious materials are safely handled, segregated, and disposed of'"
+  },
+  {
+    q:"The main goal of waste management in healthcare is to:",
+    qAr:"الهدف الرئيسي لإدارة النفايات في الرعاية الصحية هو:",
+    opts:["Reduce hospital costs","Prevent disease transmission","Increase storage capacity","Improve patient comfort"],
+    optsAr:["تقليل تكاليف المستشفى","منع انتقال الأمراض","زيادة طاقة التخزين","تحسين راحة المريض"],
+    ans:1,
+    expAr:"الهدف الأساسي لإدارة النفايات هو منع انتقال الأمراض عن طريق التخلص الصحيح من المواد المعدية.",
+    expSrc:"'to prevent disease transmission'"
+  },
+
+  {
+    section:"Section 2: Types of Waste", sectionAr:"القسم الثاني: أنواع النفايات",
+    q:"Infectious waste is defined as waste known or suspected to contain:",
+    qAr:"النفايات المعدية هي نفايات يُشتبه أو يُعتقد أنها تحتوي على:",
+    opts:["Heavy metals","Pathogens that pose a risk of disease transmission","Expired pharmaceuticals","Radioactive materials"],
+    optsAr:["معادن ثقيلة","مسببات أمراض تُشكّل خطر انتقال الأمراض","أدوية منتهية الصلاحية","مواد مشعة"],
+    ans:1,
+    expAr:"النفايات المعدية تحتوي على مسببات أمراض معروفة أو مشتبه بها وتُشكّل خطر انتقال الأمراض — مثل النفايات الملوثة بالدم أو سوائل الجسم.",
+    expSrc:"'waste known or suspected to contain pathogens and pose a risk of disease transmission'"
+  },
+  {
+    q:"Which of the following is an example of highly infectious waste?",
+    qAr:"أي مما يلي مثال على النفايات شديدة العدوى؟",
+    opts:["Used coffee cups","Laboratory cultures and microbiological stocks","Broken thermometers","Expired bandages"],
+    optsAr:["أكواب قهوة مستعملة","مزارع المختبرات والمخزون الميكروبيولوجي","ترمومترات مكسورة","ضمادات منتهية الصلاحية"],
+    ans:1,
+    expAr:"مزارع المختبرات والمخزون الميكروبيولوجي من أمثلة النفايات شديدة العدوى لاحتوائها على تركيزات عالية جداً من مسببات الأمراض.",
+    expSrc:"'highly infectious waste such as laboratory cultures and microbiological stocks'"
+  },
+  {
+    q:"Pathological waste includes:",
+    qAr:"النفايات المرضية تشمل:",
+    opts:["Used syringes and needles","Human tissues, organs or fluids, body parts","Chemical solvents","Radioactive diagnostic material"],
+    optsAr:["المحاقن والإبر المستعملة","الأنسجة والأعضاء أو السوائل البشرية وأجزاء الجسم","المذيبات الكيميائية","المواد المشعة التشخيصية"],
+    ans:1,
+    expAr:"النفايات المرضية تشمل: الأنسجة البشرية، الأعضاء، السوائل، أجزاء الجسم، منتجات الدم غير المستخدمة، وجثث الحيوانات الملوثة.",
+    expSrc:"'pathological waste: human tissues, organs or fluids, body parts, unused blood products and contaminated animal carcasses'"
+  },
+  {
+    q:"Which type of waste includes scalpels, pipettes, and broken glass?",
+    qAr:"أي نوع من النفايات يشمل المشارط والماصّات والزجاج المكسور؟",
+    opts:["Chemical waste","Pathological waste","Sharps waste","Radioactive waste"],
+    optsAr:["النفايات الكيميائية","النفايات المرضية","نفايات الأجسام الحادة","النفايات المشعة"],
+    ans:2,
+    expAr:"نفايات الأجسام الحادة (Sharps) تشمل الإبر والمحاقن والمشارط والماصّات والسكاكين والشفرات والزجاج المكسور — كل جسم حاد.",
+    expSrc:"'Sharps waste: scalpels; pipettes; knives; blades; broken glass'"
+  },
+  {
+    q:"Auto-disable syringes are classified as which type of waste?",
+    qAr:"تُصنَّف المحاقن ذاتية التعطيل كأي نوع من النفايات؟",
+    opts:["Pharmaceutical waste","Infectious waste","Sharps waste","General waste"],
+    optsAr:["النفايات الصيدلانية","النفايات المعدية","نفايات الأجسام الحادة","النفايات العامة"],
+    ans:2,
+    expAr:"المحاقن ذاتية التعطيل تحتوي على إبر لذلك تُصنَّف ضمن نفايات الأجسام الحادة سواء مستخدمة أو غير مستخدمة.",
+    expSrc:"'Sharps waste: used or unused sharps, e.g. auto-disable syringes'"
+  },
+  {
+    q:"Mercury in broken thermometers is an example of:",
+    qAr:"الزئبق الموجود في الترمومترات المكسورة مثال على:",
+    opts:["Radioactive waste","Sharps waste","Chemical waste","Pathological waste"],
+    optsAr:["النفايات المشعة","نفايات الأجسام الحادة","النفايات الكيميائية","النفايات المرضية"],
+    ans:2,
+    expAr:"الزئبق معدن ثقيل يُصنَّف ضمن النفايات الكيميائية الموجودة في الأجهزة الطبية كالترمومترات المكسورة.",
+    expSrc:"'chemical waste: heavy metals contained in medical devices (e.g. mercury in broken thermometers)'"
+  },
+  {
+    q:"Expired medications that are no longer needed fall under which category?",
+    qAr:"الأدوية منتهية الصلاحية التي لم تعد مطلوبة تندرج تحت أي فئة؟",
+    opts:["Infectious waste","Pharmaceutical and cytotoxic waste","General waste","Chemical waste"],
+    optsAr:["النفايات المعدية","النفايات الصيدلانية والسامة للخلايا","النفايات العامة","النفايات الكيميائية"],
+    ans:1,
+    expAr:"الأدوية المنتهية الصلاحية أو غير المطلوبة والأشياء الملوثة بها تُصنَّف ضمن النفايات الصيدلانية والسامة للخلايا.",
+    expSrc:"'pharmaceutical and cytotoxic waste: pharmaceuticals that are expired or no longer needed'"
+  },
+  {
+    q:"Radioactive diagnostic materials are classified as:",
+    qAr:"المواد المشعة التشخيصية تُصنَّف كـ:",
+    opts:["Infectious waste","Pathological waste","Chemical waste","Radioactive waste"],
+    optsAr:["نفايات معدية","نفايات مرضية","نفايات كيميائية","نفايات مشعة"],
+    ans:3,
+    expAr:"المواد المشعة التشخيصية والعلاجية تُصنَّف ضمن النفايات المشعة لاحتوائها على نويدات مشعة (Radionuclides).",
+    expSrc:"'radioactive waste: products contaminated by radionuclides including radioactive diagnostic material'"
+  },
+  {
+    q:"Non-hazardous or general waste is defined as waste that:",
+    qAr:"النفايات غير الخطرة أو العامة هي نفايات:",
+    opts:["Contains pathogens","Does not pose any particular biological, chemical, radioactive or physical hazard","Requires incineration","Comes from isolation wards"],
+    optsAr:["تحتوي على مسببات أمراض","لا تُشكّل أي خطر بيولوجي أو كيميائي أو مشع أو جسدي","تستلزم الحرق","تأتي من عنابر العزل"],
+    ans:1,
+    expAr:"النفايات العامة لا تُشكّل أي خطر بيولوجي أو كيميائي أو مشع أو جسدي — ببساطة هي النفايات العادية.",
+    expSrc:"'non-hazardous or general waste: waste that does not pose any particular biological, chemical, radioactive or physical hazard'"
+  },
+
+  {
+    section:"Section 3: Sources of Healthcare Waste", sectionAr:"القسم الثالث: مصادر النفايات الطبية",
+    q:"Which of the following is NOT listed as a major source of healthcare waste?",
+    qAr:"أي مما يلي ليس مصدرًا رئيسيًا للنفايات الطبية وفقًا للنص؟",
+    opts:["Hospitals","Pharmacies","Blood banks and collection services","Mortuary and autopsy centers"],
+    optsAr:["المستشفيات","الصيدليات","بنوك الدم ومراكز التجميع","مراكز الطب الشرعي والتشريح"],
+    ans:1,
+    expAr:"النص يذكر: المستشفيات، المختبرات، مراكز التشريح، مختبرات أبحاث الحيوان، بنوك الدم، دور المسنين — الصيدليات غير مذكورة.",
+    expSrc:"Sources listed: 'hospitals, laboratories, mortuary and autopsy centers, animal research labs, blood banks, nursing homes'"
+  },
+  {
+    q:"Nursing homes for the elderly are considered a major source of:",
+    qAr:"دور الرعاية للمسنين تُعدّ مصدرًا رئيسيًا لـ:",
+    opts:["Radioactive waste only","Healthcare waste","Chemical waste only","General waste only"],
+    optsAr:["النفايات المشعة فقط","النفايات الطبية","النفايات الكيميائية فقط","النفايات العامة فقط"],
+    ans:1,
+    expAr:"دور المسنين مدرجة ضمن المصادر الرئيسية السبعة للنفايات الطبية بشكل عام.",
+    expSrc:"'The major sources of health-care waste are: nursing homes for the elderly'"
+  },
+
+  {
+    section:"Section 4: Best Practices in Waste Management", sectionAr:"القسم الرابع: أفضل الممارسات",
+    q:"Classifying waste at the point of generation is called:",
+    qAr:"تصنيف النفايات عند نقطة توليدها يُسمى:",
+    opts:["Safe transportation","Segregation at the source","Chemical disinfection","Storage labeling"],
+    optsAr:["النقل الآمن","الفصل من المصدر","التطهير الكيميائي","وضع ملصقات التخزين"],
+    ans:1,
+    expAr:"الفصل من المصدر (Segregation at the Source) يعني تصنيف النفايات فور توليدها — وهو أمر بالغ الأهمية للحدّ من التلوث المتبادل.",
+    expSrc:"'Segregation at the Source: Classifying waste at the point of generation is crucial'"
+  },
+  {
+    q:"In color-coded waste bins, yellow bins are used for:",
+    qAr:"في نظام الحاويات الملونة، تُستخدم الحاويات الصفراء لـ:",
+    opts:["General waste","Sharps","Infectious waste","Radioactive waste"],
+    optsAr:["النفايات العامة","الأجسام الحادة","النفايات المعدية","النفايات المشعة"],
+    ans:2,
+    expAr:"اللون الأصفر مخصص للنفايات المعدية — الترميز اللوني يضمن التعامل الصحيح معها ويُقلّل خطر التلوث المتبادل بين أنواع النفايات.",
+    expSrc:"'Using color-coded bins, such as yellow for infectious waste'"
+  },
+  {
+    q:"Foot-pedal-operated bins are used to:",
+    qAr:"تُستخدم الحاويات ذات الدواسة (القدم) لـ:",
+    opts:["Sort waste by color","Minimize manual handling and reduce human contact","Incinerate waste on-site","Store sharps safely"],
+    optsAr:["فرز النفايات حسب اللون","تقليل التعامل اليدوي والتقليل من التلامس البشري","حرق النفايات في الموقع","تخزين الأجسام الحادة بأمان"],
+    ans:1,
+    expAr:"الحاويات ذات الدواسة تُفتح بالقدم دون الحاجة للمس بالأيدي — هذا يُقلّل التعامل اليدوي ويُخفض خطر الإصابة بالعدوى.",
+    expSrc:"'Utilizing foot-pedal-operated bins can reduce human contact, thereby lowering the risk of infection'"
+  },
+  {
+    q:"Which method is used to neutralize pathogens before final disposal?",
+    qAr:"أي طريقة تُستخدم لتحييد مسببات الأمراض قبل التخلص النهائي من النفايات؟",
+    opts:["Refrigeration","Compression","Autoclaving, incineration, or chemical disinfection","Color coding"],
+    optsAr:["التبريد","الضغط والكبس","التعقيم بالبخار أو الحرق أو التطهير الكيميائي","الترميز اللوني"],
+    ans:2,
+    expAr:"يتم تحييد مسببات الأمراض قبل التخلص النهائي باستخدام التعقيم بالبخار (Autoclaving) أو الحرق (Incineration) أو التطهير الكيميائي.",
+    expSrc:"'Methods like autoclaving, incineration, or chemical disinfection are employed to neutralize pathogens before final disposal'"
+  },
+  {
+    q:"Regular training for healthcare staff on waste management ensures:",
+    qAr:"التدريب المنتظم لكوادر الرعاية الصحية على إدارة النفايات يضمن:",
+    opts:["Higher salaries","Adherence to safety standards and reduces errors","Faster waste collection","Reduced need for PPE"],
+    optsAr:["رواتب أعلى","الالتزام بمعايير السلامة وتقليل الأخطاء","جمع أسرع للنفايات","تقليل الحاجة إلى معدات الحماية الشخصية"],
+    ans:1,
+    expAr:"التدريب المنتظم يضمن الالتزام بمعايير السلامة ويُقلّل احتمالية الأخطاء في التعامل مع النفايات.",
+    expSrc:"'Regular training ensures adherence to safety standards and reduces the likelihood of errors'"
+  },
+
+  {
+    section:"Section 5: Challenges & Environmental Impact", sectionAr:"القسم الخامس: التحديات والأثر البيئي",
+    q:"Mismanagement of pharmaceutical waste can contribute to:",
+    qAr:"سوء إدارة النفايات الصيدلانية يمكن أن يُؤدي إلى:",
+    opts:["Improved antibiotic production","Spread of antibiotic-resistant bacteria","Reduction of hospital costs","Improved public health"],
+    optsAr:["تحسين إنتاج المضادات الحيوية","انتشار البكتيريا المقاومة للمضادات الحيوية","تقليل تكاليف المستشفى","تحسين الصحة العامة"],
+    ans:1,
+    expAr:"سوء التخلص من النفايات الصيدلانية يُساهم في انتشار البكتيريا المقاومة للمضادات الحيوية — وهو تهديد صحي عالمي خطير.",
+    expSrc:"'Mismanagement of pharmaceutical waste can contribute to the spread of antibiotic-resistant bacteria'"
+  },
+  {
+    q:"Improper disposal of healthcare waste can lead to pollution of:",
+    qAr:"التخلص غير السليم من النفايات الطبية يمكن أن يُؤدي إلى تلوث:",
+    opts:["Air only","Water sources and soil","Hospital corridors","Laboratory equipment"],
+    optsAr:["الهواء فقط","مصادر المياه والتربة","ممرات المستشفى","معدات المختبر"],
+    ans:1,
+    expAr:"التخلص غير السليم يُؤدي إلى تلوث مصادر المياه والتربة مما يُؤثر على النظم البيئية وصحة الإنسان.",
+    expSrc:"'Improper disposal can lead to pollution of water sources and soil, affecting ecosystems and human health'"
+  },
+  {
+    q:"Which of the following is a challenge in hospital waste management?",
+    qAr:"أي مما يلي يُعدّ تحديًا في إدارة النفايات المستشفوية؟",
+    opts:["Excess training programs","Regulatory gaps and inconsistent enforcement","Too many color-coded bins","Over-staffing in waste departments"],
+    optsAr:["وفرة برامج التدريب","الثغرات التنظيمية وعدم اتساق التطبيق","كثرة الحاويات الملونة","زيادة عدد موظفي النفايات"],
+    ans:1,
+    expAr:"الثغرات التنظيمية وعدم اتساق تطبيق القوانين تُؤدي إلى عدم الامتثال وزيادة مخاطر العدوى.",
+    expSrc:"'Regulatory Gaps: Inconsistent enforcement of waste management regulations can lead to non-compliance'"
+  },
+
+  {
+    section:"Section 6: Respiratory Hygiene & Cough Etiquette", sectionAr:"القسم السادس: نظافة الجهاز التنفسي وآداب السعال",
+    q:"Respiratory hygiene practices are designed to:",
+    qAr:"ممارسات نظافة الجهاز التنفسي مصمَّمة لـ:",
+    opts:["Treat respiratory infections","Limit the spread of respiratory infections","Eliminate the need for masks","Improve lung capacity"],
+    optsAr:["علاج العدوى التنفسية","الحدّ من انتشار العدوى التنفسية","إلغاء الحاجة إلى الكمامات","تحسين سعة الرئة"],
+    ans:1,
+    expAr:"ممارسات نظافة الجهاز التنفسي مصمَّمة للحدّ من انتشار العدوى التنفسية وليس علاجها — فرق مهم!",
+    expSrc:"'Respiratory hygiene practices are designed to limit the spread of respiratory infections'"
+  },
+  {
+    q:"When coughing, germs can travel as far as:",
+    qAr:"عند السعال، يمكن أن تنتقل الجراثيم لمسافة تصل إلى:",
+    opts:["1 foot","3 to 6 feet","10 feet","Only within 1 inch"],
+    optsAr:["قدم واحدة (~30 سم)","من 3 إلى 6 أقدام (~90سم – 1.8م)","10 أقدام (~3 م)","بوصة واحدة فقط (~2.5 سم)"],
+    ans:1,
+    expAr:"عند السعال في الهواء يمكن للجراثيم أن تنتقل لمسافة تتراوح بين 3 و6 أقدام أمامك — لهذا تغطية الفم مهمة جداً.",
+    expSrc:"'you can actually send germs as far as 3 to 6 feet in front of you'"
+  },
+  {
+    q:"If a tissue is not available, you should cough into your:",
+    qAr:"إذا لم يتوفر منديل، يجب أن تسعل في:",
+    opts:["Hands","Shoulder","Elbow","Chest"],
+    optsAr:["يديك","كتفك","كوعك","صدرك"],
+    ans:2,
+    expAr:"عند غياب المنديل يجب السعال في الكوع وليس في اليدين — لأن اليدين تلمس الأسطح وتنقل الجراثيم.",
+    expSrc:"'Resort to coughing into your elbow if a tissue isn't available'"
+  },
+  {
+    q:"Hand sanitizer used for respiratory hygiene must contain at least:",
+    qAr:"يجب أن يحتوي معقّم اليدين على نسبة كحول لا تقل عن:",
+    opts:["30-40% alcohol","50% alcohol","60-95% alcohol","100% alcohol"],
+    optsAr:["30-40% كحول","50% كحول","60-95% كحول","100% كحول"],
+    ans:2,
+    expAr:"يجب استخدام الصابون والماء أو معقّم يدين يحتوي على 60 إلى 95% كحول على الأقل لضمان قتل الجراثيم.",
+    expSrc:"'Use soap and water or an alcohol-based hand sanitizer that contains at least 60% to 95% alcohol'"
+  },
+  {
+    q:"Which of the following is a mode of transmission for respiratory infections?",
+    qAr:"أي مما يلي طريقة من طرق انتقال العدوى التنفسية؟",
+    opts:["Touching contaminated surfaces then touching the face","Eating contaminated food","Drinking contaminated water","Insect bites"],
+    optsAr:["لمس الأسطح الملوثة ثم لمس الوجه","تناول طعام ملوث","شرب ماء ملوث","لدغات الحشرات"],
+    ans:0,
+    expAr:"الاتصال غير المباشر عن طريق لمس أسطح ملوثة ثم لمس الوجه (العينين والأنف والفم) طريقة شائعة لانتقال العدوى التنفسية.",
+    expSrc:"'Indirect contact by touching contaminated surfaces and then touching the face (eyes, nose, mouth)'"
+  },
+  {
+    q:"Healthcare facilities should provide which of the following to symptomatic patients?",
+    qAr:"يجب على المنشآت الصحية توفير أي مما يلي للمرضى ذوي الأعراض التنفسية؟",
+    opts:["Antibiotics and vitamins","Masks, tissues, and hand hygiene resources","Extra meals","Physical therapy equipment"],
+    optsAr:["مضادات حيوية وفيتامينات","كمامات ومناديل ومستلزمات نظافة اليدين","وجبات إضافية","معدات علاج طبيعي"],
+    ans:1,
+    expAr:"المنشآت الصحية يجب أن توفر الكمامات والمناديل ومستلزمات نظافة اليدين للمرضى ذوي الأعراض للحدّ من انتقال العدوى بالقطرات.",
+    expSrc:"'Healthcare facilities should provide masks, tissues, and hand hygiene resources to patients exhibiting respiratory symptoms'"
+  },
+  {
+    q:"Cough etiquette helps protect others by disrupting:",
+    qAr:"آداب السعال تساعد في حماية الآخرين عن طريق قطع:",
+    opts:["The chain of infection","Hospital supply chains","Antibiotic resistance","Vaccination schedules"],
+    optsAr:["سلسلة العدوى","سلاسل توريد المستشفى","مقاومة المضادات الحيوية","جداول التطعيم"],
+    ans:0,
+    expAr:"آداب السعال جزء أساسي من نظافة الجهاز التنفسي التي تحمي صحة المحيطين بك عن طريق قطع سلسلة العدوى.",
+    expSrc:"'disrupting the chain of infection'"
+  },
+  {
+    q:"The most important action when you are sick is to:",
+    qAr:"أهم إجراء يجب اتخاذه عند مرضك هو:",
+    opts:["Go to work wearing a mask","Stay home and avoid carrying germs to others","Take antibiotics immediately","Visit the hospital for a check-up"],
+    optsAr:["الذهاب للعمل مع ارتداء كمامة","البقاء في المنزل وتجنب نقل الجراثيم للآخرين","أخذ مضادات حيوية فوراً","زيارة المستشفى لإجراء فحص"],
+    ans:1,
+    expAr:"أهم شيء عند المرض هو البقاء في المنزل وتجنب الذهاب للمدرسة أو العمل أو أي مكان لمنع نشر الجراثيم.",
+    expSrc:"'the most important thing you can do is stay home and avoid carrying your germs to school, work or anywhere else'"
+  },
+
+  // ── SECTION 7: EXTRA WASTE MANAGEMENT ──
+  {
+    section:"Section 7: Additional Waste & Best Practices", sectionAr:"القسم السابع: أسئلة إضافية",
+    q:"Which of the following best describes 'waste segregation'?",
+    qAr:"أي مما يلي يصف 'فصل النفايات' بشكل أفضل؟",
+    opts:["Burning all waste together","Separating waste into categories at the point of generation","Storing all waste in one container","Transporting waste to a landfill"],
+    optsAr:["حرق جميع النفايات معاً","فصل النفايات إلى فئات عند نقطة التوليد","تخزين جميع النفايات في حاوية واحدة","نقل النفايات إلى مكب النفايات"],
+    ans:1,
+    expAr:"فصل النفايات يعني تصنيفها إلى فئات مختلفة عند نقطة توليدها مباشرةً لضمان التعامل الصحيح مع كل نوع.",
+    expSrc:"'Segregation at the Source: Classifying waste at the point of generation is crucial'"
+  },
+  {
+    q:"What does 'autoclaving' do to infectious waste?",
+    qAr:"ماذا يفعل 'التعقيم بالبخار' (Autoclaving) للنفايات المعدية؟",
+    opts:["Recycles it for reuse","Neutralizes pathogens using high-pressure steam","Compresses it to reduce volume","Stores it safely underground"],
+    optsAr:["يُعيد تدويرها للاستخدام","يُحيّد مسببات الأمراض باستخدام البخار عالي الضغط","يضغطها لتقليل الحجم","يُخزنها بأمان تحت الأرض"],
+    ans:1,
+    expAr:"التعقيم بالبخار (Autoclaving) يُحيّد مسببات الأمراض في النفايات المعدية باستخدام البخار عالي الضغط قبل التخلص النهائي.",
+    expSrc:"'Methods like autoclaving, incineration, or chemical disinfection are employed to neutralize pathogens'"
+  },
+  {
+    q:"Resource constraints in hospital waste management refer to:",
+    qAr:"قيود الموارد في إدارة النفايات المستشفوية تشير إلى:",
+    opts:["Too many trained staff","Limited availability of funds and infrastructure","Excess color-coded bins","Over-supply of PPE"],
+    optsAr:["وجود كوادر مدربة بشكل مفرط","شُح التمويل والبنية التحتية","فائض في الحاويات الملونة","فائض في معدات الحماية الشخصية"],
+    ans:1,
+    expAr:"قيود الموارد تعني محدودية التمويل والبنية التحتية اللازمة لتطبيق أنظمة فعّالة لإدارة النفايات.",
+    expSrc:"'Resource Constraints: Limited availability of funds and infrastructure can hinder the implementation of effective waste management systems'"
+  },
+  {
+    q:"Lack of training in waste management increases the risk of:",
+    qAr:"نقص التدريب على إدارة النفايات يزيد من خطر:",
+    opts:["Over-spending on PPE","Mishandling of waste by healthcare workers","Too much waste segregation","Excess use of autoclaves"],
+    optsAr:["الإنفاق الزائد على معدات الحماية","سوء التعامل مع النفايات من قبل الكوادر الصحية","الفصل المفرط للنفايات","الاستخدام المفرط لأجهزة التعقيم"],
+    ans:1,
+    expAr:"نقص التعليم المناسب في التعامل السليم مع النفايات يزيد من خطر سوء التعامل معها من قبل الكوادر الصحية.",
+    expSrc:"'Lack of Training: Inadequate education on proper waste handling practices among healthcare workers increases the risk of mishandling'"
+  },
+  {
+    q:"Which of the following is a direct environmental benefit of proper waste management?",
+    qAr:"أي مما يلي فائدة بيئية مباشرة لإدارة النفايات السليمة؟",
+    opts:["Increased hospital revenue","Prevention of water source and soil contamination","Faster patient recovery","Reduced need for surgeries"],
+    optsAr:["زيادة إيرادات المستشفى","منع تلوث مصادر المياه والتربة","تعافي أسرع للمرضى","تقليل الحاجة إلى العمليات الجراحية"],
+    ans:1,
+    expAr:"الإدارة السليمة للنفايات تمنع تلوث مصادر المياه والتربة مما يحمي النظم البيئية والصحة البشرية.",
+    expSrc:"'Prevention of Environmental Contamination: Improper disposal can lead to pollution of water sources and soil'"
+  },
+  {
+    q:"Proper disposal of waste protects the community by preventing:",
+    qAr:"التخلص السليم من النفايات يحمي المجتمع من خلال منع:",
+    opts:["Excess rainfall","Accidental exposure to hazardous materials","Spread of traffic accidents","Power outages"],
+    optsAr:["الأمطار الزائدة","التعرض العرضي للمواد الخطرة","انتشار حوادث المرور","انقطاع التيار الكهربائي"],
+    ans:1,
+    expAr:"التخلص السليم من النفايات يمنع التعرض العرضي للمواد الخطرة ويحمي الصحة العامة للمجتمع.",
+    expSrc:"'Community Health Protection: Proper disposal prevents accidental exposure to hazardous materials'"
+  },
+  {
+    q:"Which of the following is included in sharps waste?",
+    qAr:"أي مما يلي يُعدّ ضمن نفايات الأجسام الحادة؟",
+    opts:["Human organs","Infusion sets","Radioactive materials","Expired antibiotics"],
+    optsAr:["الأعضاء البشرية","أطقم التسريب (Infusion sets)","المواد المشعة","المضادات الحيوية منتهية الصلاحية"],
+    ans:1,
+    expAr:"أطقم التسريب (Infusion sets) تُصنَّف ضمن نفايات الأجسام الحادة لاحتوائها على إبر وأجزاء حادة.",
+    expSrc:"'Sharps waste: infusion sets; scalpels; pipettes; knives; blades; broken glass'"
+  },
+  {
+    q:"Solvents and reagents used in laboratory preparations are classified as:",
+    qAr:"المذيبات والكواشف المستخدمة في التحضيرات المخبرية تُصنَّف كـ:",
+    opts:["Pathological waste","Radioactive waste","Chemical waste","Infectious waste"],
+    optsAr:["نفايات مرضية","نفايات مشعة","نفايات كيميائية","نفايات معدية"],
+    ans:2,
+    expAr:"المذيبات والكواشف المخبرية والمطهرات ومواد التعقيم كلها أمثلة على النفايات الكيميائية.",
+    expSrc:"'chemical waste: solvents and reagents used for laboratory preparations, disinfectants, sterilants'"
+  },
+  {
+    q:"Waste from patients in isolation wards with highly infectious diseases is categorized as:",
+    qAr:"نفايات المرضى في عنابر العزل المصابين بأمراض شديدة العدوى تُصنَّف كـ:",
+    opts:["General waste","Chemical waste","Infectious waste","Pharmaceutical waste"],
+    optsAr:["نفايات عامة","نفايات كيميائية","نفايات معدية","نفايات صيدلانية"],
+    ans:2,
+    expAr:"النفايات من مرضى العزل المصابين بأمراض شديدة العدوى تُصنَّف ضمن النفايات المعدية لاحتوائها على مسببات أمراض خطيرة.",
+    expSrc:"'waste including excreta and other materials that have been in contact with patients infected with highly infectious diseases in isolation wards'"
+  },
+  {
+    q:"Animal research and testing laboratories are listed as a source of:",
+    qAr:"مختبرات أبحاث الحيوانات واختبارها مدرجة كمصدر لـ:",
+    opts:["Only general waste","Healthcare waste","Only radioactive waste","Only chemical waste"],
+    optsAr:["النفايات العامة فقط","النفايات الطبية","النفايات المشعة فقط","النفايات الكيميائية فقط"],
+    ans:1,
+    expAr:"مختبرات أبحاث الحيوانات واختبارها مدرجة ضمن المصادر الرئيسية السبعة للنفايات الطبية.",
+    expSrc:"'The major sources of health-care waste are: animal research and testing laboratories'"
+  },
+
+  // ── SECTION 8: COUGH ETIQUETTE DETAILS ──
+  {
+    section:"Section 8: Cough Etiquette Details", sectionAr:"القسم الثامن: تفاصيل آداب السعال",
+    q:"Why should you NOT cough into your hands?",
+    qAr:"لماذا يجب عدم السعال في يديك؟",
+    opts:["It is not polite","You could transfer germs from place to place when you touch things","Your hands are too small","It weakens your immune system"],
+    optsAr:["لأنه غير مؤدب","يمكنك نقل الجراثيم من مكان لآخر عند لمس الأشياء","يداك صغيرتان جداً","يُضعف جهازك المناعي"],
+    ans:1,
+    expAr:"السعال في اليدين خطر لأنك قد تنقل الجراثيم من مكان لآخر عند لمس الأشياء أو الأسطح بعد ذلك.",
+    expSrc:"'if you cough into your hands, you could transfer germs from place to place when you touch something else'"
+  },
+  {
+    q:"Face masks reduce respiratory droplets by:",
+    qAr:"الكمامات تُقلّل قطرات الجهاز التنفسي عن طريق:",
+    opts:["Killing all germs instantly","Reducing the rate of droplets going into the open air","Increasing lung capacity","Filtering all air particles"],
+    optsAr:["قتل جميع الجراثيم فوراً","تقليل معدل انتشار القطرات في الهواء المفتوح","زيادة سعة الرئة","تصفية جميع جزيئات الهواء"],
+    ans:1,
+    expAr:"الكمامات تُقلّل معدل انتشار قطرات الجهاز التنفسي في الهواء مما يحمي الشخص نفسه والمحيطين به.",
+    expSrc:"'Face masks reduce the rate of your respiratory droplets going out into the open air and reaching and infecting others'"
+  },
+  {
+    q:"Which of the following is correct cough etiquette when sick?",
+    qAr:"أي مما يلي يُعدّ سلوكاً صحيحاً في آداب السعال عند المرض؟",
+    opts:["Share food and utensils with friends","Refrain from shaking hands, hugging, or sharing food","Go to crowded places with a mask only","Sneeze openly without covering"],
+    optsAr:["مشاركة الطعام والأدوات مع الأصدقاء","الامتناع عن مصافحة الأيدي والمعانقة ومشاركة الطعام","الذهاب للأماكن المزدحمة بكمامة فقط","العطس بشكل مفتوح دون تغطية"],
+    ans:1,
+    expAr:"عند المرض يجب الامتناع عن مصافحة الأيدي والتقبيل والمعانقة ومشاركة الطعام والأدوات لتجنب نقل الجراثيم.",
+    expSrc:"'Refrain from shaking hands, kissing, hugging, sharing food or utensils or otherwise making contact and spreading germs when you're sick'"
+  },
+  {
+    q:"After coughing on surfaces, you should:",
+    qAr:"بعد السعال على الأسطح، يجب عليك:",
+    opts:["Leave them to air-dry","Sanitize surfaces you may have coughed on or touched with germy hands","Cover them with paper","Move away and let others clean"],
+    optsAr:["تركها تجف في الهواء","تطهير الأسطح التي ربما سعلت عليها أو لمستها بيدين ملوثتين","تغطيتها بورق","الابتعاد وترك الآخرين يُنظفون"],
+    ans:1,
+    expAr:"يجب تطهير الأسطح التي سعلت عليها أو لمستها بيدين ملوثتين لمنع انتقال الجراثيم لأشخاص آخرين.",
+    expSrc:"'sanitize surfaces you may have coughed on or touched with germy hands'"
+  },
+  {
+    q:"'Steer clear of others, especially those who are high-risk' means:",
+    qAr:"'ابتعد عن الآخرين، خاصةً الفئات عالية الخطورة' يعني:",
+    opts:["Avoid only elderly people","Avoid contact with vulnerable people when you are sick","Stay indoors permanently","Avoid hospitals at all times"],
+    optsAr:["تجنب كبار السن فقط","تجنب الاتصال بالأشخاص المعرضين للخطر عند مرضك","البقاء في الداخل بشكل دائم","تجنب المستشفيات في جميع الأوقات"],
+    ans:1,
+    expAr:"عند مرضك يجب الابتعاد عموماً عن الآخرين وخاصةً الفئات عالية الخطورة كضعيفي المناعة وكبار السن والأطفال.",
+    expSrc:"'In general, steer clear of others, especially those who are considered high-risk'"
+  },
+  {
+    q:"Used tissues should be:",
+    qAr:"المناديل المستخدمة يجب:",
+    opts:["Left on the table for later disposal","Placed into a trash can immediately","Rinsed and reused","Kept in your pocket"],
+    optsAr:["تركها على الطاولة للتخلص منها لاحقاً","وضعها في سلة المهملات فوراً","شطفها وإعادة استخدامها","الاحتفاظ بها في جيبك"],
+    ans:1,
+    expAr:"يجب وضع المناديل المستخدمة في سلة المهملات فوراً وعدم تركها في أي مكان لمنع انتقال الجراثيم.",
+    expSrc:"'place used tissues into a trash can immediately'"
+  },
+  {
+    q:"Respiratory infections can spread through direct contact with:",
+    qAr:"يمكن أن تنتشر العدوى التنفسية عن طريق الاتصال المباشر مع:",
+    opts:["Clean water","Infected secretions","Fresh air","Sunlight"],
+    optsAr:["المياه النظيفة","الإفرازات المعدية","الهواء النقي","ضوء الشمس"],
+    ans:1,
+    expAr:"الاتصال المباشر مع الإفرازات المعدية (كالبلغم والمخاط) طريقة مباشرة لانتقال العدوى التنفسية.",
+    expSrc:"'Direct contact with infected secretions'"
+  },
+  {
+    q:"Respiratory droplets are produced mainly during:",
+    qAr:"تُنتَج القطرات التنفسية بشكل رئيسي أثناء:",
+    opts:["Sleeping","Coughing or sneezing","Eating","Walking"],
+    optsAr:["النوم","السعال أو العطاس","الأكل","المشي"],
+    ans:1,
+    expAr:"القطرات التنفسية تُنتَج أساساً أثناء السعال أو العطاس وهي الوسيلة الرئيسية لانتقال العدوى التنفسية.",
+    expSrc:"'Respiratory droplets produced during coughing or sneezing'"
+  },
+  {
+    q:"Hand hygiene should be performed after:",
+    qAr:"يجب أداء نظافة اليدين بعد:",
+    opts:["Waking up only","Coughing and sneezing","Exercising","Reading"],
+    optsAr:["الاستيقاظ فقط","السعال والعطاس","ممارسة الرياضة","القراءة"],
+    ans:1,
+    expAr:"يجب أداء نظافة اليدين بعد السعال والعطاس لمنع انتقال الجراثيم عند لمس الأسطح أو الأشخاص.",
+    expSrc:"'Perform hand hygiene after coughing and sneezing' (from coughing etiquette diagram)"
+  },
+  {
+    q:"Which statement about waste contaminated with blood is correct?",
+    qAr:"أي عبارة صحيحة بخصوص النفايات الملوثة بالدم؟",
+    opts:["It is classified as general waste","It is classified as infectious waste","It requires no special handling","It can be discarded in regular bins"],
+    optsAr:["تُصنَّف كنفايات عامة","تُصنَّف كنفايات معدية","لا تحتاج لتعامل خاص","يمكن إلقاؤها في الحاويات العادية"],
+    ans:1,
+    expAr:"النفايات الملوثة بالدم وسوائل الجسم تُصنَّف ضمن النفايات المعدية لأنها تحتوي على مسببات أمراض محتملة.",
+    expSrc:"'infectious waste: waste and waste water contaminated with blood and other body fluids'"
+  },
+  {
+    q:"Contaminated animal carcasses are classified as:",
+    qAr:"جثث الحيوانات الملوثة تُصنَّف كـ:",
+    opts:["General waste","Chemical waste","Pathological waste","Sharps waste"],
+    optsAr:["نفايات عامة","نفايات كيميائية","نفايات مرضية","نفايات أجسام حادة"],
+    ans:2,
+    expAr:"جثث الحيوانات الملوثة تُصنَّف ضمن النفايات المرضية إلى جانب الأنسجة والأعضاء البشرية.",
+    expSrc:"'pathological waste: contaminated animal carcasses'"
+  },
+  {
+    q:"When removing a mask, you should immediately:",
+    qAr:"عند إزالة الكمامة، يجب عليك فوراً:",
+    opts:["Put it back on","Perform hand hygiene","Wash your face","Store it for reuse"],
+    optsAr:["إعادة وضعها","أداء نظافة اليدين","غسل وجهك","تخزينها لإعادة الاستخدام"],
+    ans:1,
+    expAr:"عند إزالة الكمامة يجب أداء نظافة اليدين فوراً لأن الكمامة قد تكون ملوثة بالجراثيم.",
+    expSrc:"'If you are asked to wear a mask, it is important to perform hand hygiene after removing it' (from coughing etiquette diagram)"
+  },
+];
+
+
+let answered=0, correct=0, wrong=0;
+const total=questions.length;
+document.getElementById('sb-tot').textContent=total;
+
+function updateScoreboard(){
+  document.getElementById('sb-ans').textContent=answered;
+  document.getElementById('sb-cor').textContent=correct;
+  document.getElementById('sb-wrg').textContent=wrong;
+  document.getElementById('sb-pct').textContent=answered>0?Math.round(correct/answered*100)+'%':'—';
+  document.getElementById('prog-fill').style.width=(answered/total*100)+'%';
+}
+
+function buildExam(){
+  const main=document.getElementById('exam-main');
+  main.innerHTML='';
+  let currentSection='';
+  let delay=0;
+  questions.forEach((q,i)=>{
+    if(q.section && q.section!==currentSection){
+      currentSection=q.section;
+      const sec=document.createElement('div');
+      sec.className='section-title';
+      sec.innerHTML=`${q.section} <span class="section-ar">${q.sectionAr||''}</span>`;
+      main.appendChild(sec);
+    }
+    const card=document.createElement('div');
+    card.className='q-card';
+    card.style.animationDelay=(delay*0.035)+'s';
+    delay++;
+    const letters=['A','B','C','D'];
+    const optsHTML=q.opts.map((o,oi)=>`
+      <div class="opt" data-qi="${i}" data-oi="${oi}">
+        <span class="opt-letter">${letters[oi]}.</span>
+        <div class="opt-content">
+          <div class="opt-en">${o}</div>
+          <div class="opt-ar">${q.optsAr[oi]}</div>
+        </div>
+        <span class="opt-icon">${oi===q.ans?'✓':'✗'}</span>
+      </div>`).join('');
+    card.innerHTML=`
+      <div class="q-header">
+        <span class="q-num">${String(i+1).padStart(2,'0')}</span>
+        <div class="q-text-wrap">
+          <div class="q-text-en">${q.q}</div>
+          ${q.qAr ? `<div class="q-text-ar">${q.qAr}</div>` : ''}
+        </div>
+      </div>
+      <div class="options">${optsHTML}</div>
+      <div class="feedback" id="fb-${i}"></div>`;
+    main.appendChild(card);
+  });
+  main.addEventListener('click',e=>{
+    const opt=e.target.closest('.opt');
+    if(!opt||opt.classList.contains('locked'))return;
+    handleAnswer(parseInt(opt.dataset.qi),parseInt(opt.dataset.oi));
+  });
+}
+
+function handleAnswer(qi,oi){
+  const q=questions[qi];
+  const cards=document.querySelectorAll('.q-card');
+  const opts=cards[qi].querySelectorAll('.opt');
+  const fb=document.getElementById(`fb-${qi}`);
+  opts.forEach(o=>o.classList.add('locked'));
+  opts[q.ans].classList.add('correct');
+  const isCorrect=oi===q.ans;
+  if(!isCorrect)opts[oi].classList.add('wrong');
+  fb.className=`feedback show ${isCorrect?'correct-fb':'wrong-fb'}`;
+  fb.innerHTML=`
+    <div class="fb-title">${isCorrect?'✅ إجابة صحيحة!':'❌ إجابة خاطئة — الإجابة الصحيحة: '+q.optsAr[q.ans]}</div>
+    <div>${q.expAr}</div>
+    <div class="fb-from">📖 من النص: ${q.expSrc}</div>`;
+  answered++; if(isCorrect)correct++; else wrong++;
+  updateScoreboard();
+  if(answered===total)setTimeout(showResults,600);
+}
+
+function showResults(){
+  const res=document.getElementById('results');
+  res.style.display='block';
+  const pct=Math.round(correct/total*100);
+  document.getElementById('final-score').textContent=pct+'%';
+  document.getElementById('res-correct').textContent=correct;
+  document.getElementById('res-wrong').textContent=wrong;
+  document.getElementById('res-pct').textContent=pct+'%';
+  document.getElementById('res-total').textContent=total;
+  let grade,color;
+  if(pct>=90){grade="EXCELLENT! ممتاز 🏆";color="#2ec4b6";}
+  else if(pct>=75){grade="VERY GOOD جيد جداً 👍";color="#f4a261";}
+  else if(pct>=60){grade="GOOD جيد 👌";color="#f4a261";}
+  else{grade="NEEDS REVIEW محتاج مراجعة 📚";color="#e63946";}
+  document.getElementById('grade-text').textContent=grade;
+  document.getElementById('grade-text').style.color=color;
+  res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+buildExam();
+updateScoreboard();
+</script>
+
+<div id="results">
+  <div class="results-header">
+    <h2>EXAM COMPLETE — انتهى الامتحان</h2>
+    <span class="final-score" id="final-score">0%</span>
+    <span class="final-label">النتيجة النهائية</span>
+  </div>
+  <div class="results-body">
+    <div class="grade-text" id="grade-text"></div>
+    <div class="grade-sub">تقييمك في الامتحان</div>
+    <div class="results-grid">
+      <div class="res-stat c"><span class="res-stat-num" id="res-correct">0</span><span class="res-stat-label">✓ صح</span></div>
+      <div class="res-stat w"><span class="res-stat-num" id="res-wrong">0</span><span class="res-stat-label">✗ غلط</span></div>
+      <div class="res-stat p"><span class="res-stat-num" id="res-pct">0%</span><span class="res-stat-label">في المية</span></div>
+      <div class="res-stat t"><span class="res-stat-num" id="res-total">0</span><span class="res-stat-label">إجمالي</span></div>
+    </div>
+    <button class="btn-retry" onclick="location.reload()">RETRY — إعادة الامتحان</button>
+  </div>
+</div>
+
+</body>
+</html>
